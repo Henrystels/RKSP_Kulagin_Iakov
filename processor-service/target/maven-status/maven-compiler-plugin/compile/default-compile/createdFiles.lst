@@ -1,0 +1,8 @@
+ru\rksp\kulagin\controller\EventController.class
+ru\rksp\kulagin\config\DatabaseConfig.class
+ru\rksp\kulagin\dto\EventDto.class
+ru\rksp\kulagin\service\EventProcessorService.class
+ru\rksp\kulagin\entity\RawEvent.class
+ru\rksp\kulagin\repository\RawEventRepository.class
+ru\rksp\kulagin\KulaginApplication.class
+ru\rksp\kulagin\config\RabbitMQConfig.class

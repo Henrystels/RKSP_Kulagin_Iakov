@@ -1,0 +1,8 @@
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\KulaginApplication.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\repository\RawEventRepository.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\dto\EventDto.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\config\RabbitMQConfig.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\controller\EventController.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\entity\RawEvent.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\config\DatabaseConfig.java
+c:\Users\henry\Documents\GitHub\VebVerstka8\RKSP_Kulagin_Iakov\processor-service\src\main\java\ru\rksp\kulagin\service\EventProcessorService.java

@@ -1,0 +1,5 @@
+ru\rksp\kulagin\controller\EventController.class
+ru\rksp\kulagin\dto\EventDto.class
+ru\rksp\kulagin\config\JacksonConfig.class
+ru\rksp\kulagin\KulaginApplication.class
+ru\rksp\kulagin\config\RabbitMQConfig.class
