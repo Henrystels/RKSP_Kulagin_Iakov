@@ -49,25 +49,16 @@
 
 ## Требования
 
-### Минимальные требования
-- **Java 17+** (протестировано на Java 25.0.1)
-- **Maven 3.6+** (рекомендуется 3.9+)
-- **Docker & Docker Compose** (для запуска инфраструктуры)
-
-### Компоненты инфраструктуры (Docker)
-- **PostgreSQL 15** (порт 5432)
-- **ClickHouse 21.0+** (порты 8123, 9000)
-- **RabbitMQ 3.8+** (порты 5672, 15672)
-
-### Рекомендуемая конфигурация
-- ОС: Windows 10/11, macOS 10.15+, Linux (Ubuntu 20.04+)
-- ОЗУ: минимум 4 ГБ (рекомендуется 8 ГБ)
-- Свободное место на диске: минимум 2 ГБ
-- Пропускная способность интернета: для скачивания Maven зависимостей
+- Java 11+
+- Maven 3.6+
+- Docker & Docker Compose
+- PostgreSQL 12+
+- ClickHouse 21.0+
+- RabbitMQ 3.8+
 
 ## Установка и запуск
 
-### 📌 Быстрый запуск (рекомендуется)
+###  Быстрый запуск (рекомендуется)
 
 Используйте подготовленные batch-файлы:
 
@@ -124,7 +115,7 @@ docker ps --format "table {{.Names}}\t{{.Status}}"
 - `sql/postgres_init.sql` - для PostgreSQL таблица `сырые_события_студентов`
 - `sql/clickhouse_init.sql` - для ClickHouse таблица `агреганы_событий_студентов`
 
-#### Шаг 2: Сборка проекта
+### Шаг 2: Сборка проекта
 
 Из корневой директории проекта:
 
@@ -150,9 +141,9 @@ cd ingest-service
 java -jar target/ingest-service-0.0.1-SNAPSHOT.jar
 ```
 
-✅ Сервис будет доступен на `http://localhost:8080`
+Сервис будет доступен на `http://localhost:8080`
 
-✅ Swagger документация: `http://localhost:8080/swagger-ui.html`
+Swagger документация: `http://localhost:8080/swagger-ui.html`
 
 #### Шаг 4: Запуск processor-service
 
@@ -170,9 +161,9 @@ cd processor-service
 java -jar target/processor-service-0.0.1-SNAPSHOT.jar
 ```
 
-✅ Сервис будет доступен на `http://localhost:8081`
+Сервис будет доступен на `http://localhost:8081`
 
-✅ Swagger документация: `http://localhost:8081/swagger-ui.html`
+Swagger документация: `http://localhost:8081/swagger-ui.html`
 
 ### Автоматическое тестирование
 
@@ -220,9 +211,9 @@ curl -X POST http://localhost:8081/api/v1/events/count
 
 | Сервис | URL | Порт | Статус |
 |--------|-----|------|--------|
-| **ingest-service** | http://localhost:8080 | 8080 | ✅ Принимает события |
+| **ingest-service** | http://localhost:8080 | 8080 | Принимает события |
 | **ingest-service Swagger** | http://localhost:8080/swagger-ui.html | 8080 | 📖 API документация |
-| **processor-service** | http://localhost:8081 | 8081 | ✅ Обрабатывает события |
+| **processor-service** | http://localhost:8081 | 8081 | Обрабатывает события |
 | **processor-service Swagger** | http://localhost:8081/swagger-ui.html | 8081 | 📖 API документация |
 | **RabbitMQ Management** | http://localhost:15672 | 15672 | 📊 Мониторинг очередей |
 | **PostgreSQL** | localhost:5432 | 5432 | 💾 База данных |
@@ -325,7 +316,7 @@ RKSP_Kulagin_Iakov/
 
 ## Troubleshooting
 
-### ⚠️ Docker контейнеры не запускаются
+###  Docker контейнеры не запускаются
 
 **Решение:**
 1. Проверьте, что Docker Desktop запущен
@@ -335,7 +326,7 @@ RKSP_Kulagin_Iakov/
 docker-compose logs
 ```
 
-### ⚠️ Порты 8080 или 8081 уже заняты
+###  Порты 8080 или 8081 уже заняты
 
 **Решение:**
 1. Найдите процесс на портах:
@@ -355,7 +346,7 @@ server:
   port: 8090  # вместо 8080
 ```
 
-### ⚠️ Ошибки подключения к RabbitMQ
+###  Ошибки подключения к RabbitMQ
 
 **Решение:** Убедитесь, что RabbitMQ контейнер запущен:
 ```bash
@@ -373,7 +364,7 @@ spring:
     password: guest
 ```
 
-### ⚠️ Ошибки подключения к PostgreSQL
+###  Ошибки подключения к PostgreSQL
 
 **Решение:** Проверьте соединение:
 ```bash
@@ -390,25 +381,25 @@ spring:
     driver-class-name: org.postgresql.Driver
 ```
 
-### ⚠️ Ошибка: "Project duplicated in the reactor"
+###  Ошибка: "Project duplicated in the reactor"
 
 **Решение:** Убедитесь, что в `processor-service/pom.xml` правильный artifactId:
 ```xml
 <artifactId>processor-service</artifactId>  <!-- НЕ ingest-service -->
 ```
 
-### ⚠️ Maven не находит зависимости
+###  Maven не находит зависимости
 
 **Решение:** Обновите локальный репозиторий Maven:
 ```bash
 mvn clean install -U
 ```
 
-### ⚠️ Сервис запустился, но не обрабатывает события
+###  Сервис запустился, но не обрабатывает события
 
 **Решение:** Проверьте логи сервиса на ошибки подключения к RabbitMQ, PostgreSQL или ClickHouse. Убедитесь, что `application.yml` содержит правильные параметры подключения.
 
-### ⚠️ Таблица в ClickHouse не создается
+###  Таблица в ClickHouse не создается
 
 **Решение:** Создайте таблицу вручную через веб-интерфейс ClickHouse:
 1. Откройте http://localhost:8123/play
@@ -423,7 +414,7 @@ ORDER BY дата_и_время_записи
 
 ## Статус тестирования
 
-✅ **Все системы протестированы и функциональны (24.02.2026)**
+**Все системы протестированы и функциональны (24.02.2026)**
 
 Детальные отчеты:
 - [TESTING_RESULTS.md](TESTING_RESULTS.md) - полный отчет о тестировании
